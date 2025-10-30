@@ -1,637 +1,613 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Undangan Pernikahan - Ajeng & Septian</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root{
-            --primary: rgb(38, 90, 204);
-            --primary-dark: #1e40af;
-            --primary-light: #3b82f6;
-            --bg: #ffffff;
-            --muted: #64748b;
-            --card: #f8fafc;
-            --glass: rgba(255,255,255,0.12);
-            --glass-border: rgba(255,255,255,0.22);
-            --success: #10b981;
-        }
-        *{box-sizing:border-box;margin:0;padding:0}
-        html{scroll-behavior:smooth}
-        body{
-            font-family: 'Poppins',sans-serif;
-            background:var(--bg);
-            color:#0f172a;
-            -webkit-font-smoothing:antialiased;
-            -moz-osx-font-smoothing:grayscale;
-        }
-        .container{max-width:1200px;margin:0 auto;padding:0 20px}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan - Ajeng & Septian</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#2563eb;
+  --secondary:#1e3a8a;
+  --accent:#facc15;
+  --white:#fff;
+  --muted:#64748b;
+  --gray-bg:#f8fafc;
+}
 
-        /* Loading */
-        .loading-screen{
-            position:fixed;inset:0;background:var(--primary);display:flex;align-items:center;justify-content:center;z-index:9999;
-        }
-        .loader{width:60px;height:60px;border:5px solid rgba(255,255,255,0.25);border-top-color:white;border-radius:50%;animation:spin 1s linear infinite}
-        @keyframes spin{100%{transform:rotate(360deg)}}
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:white;color:#0f172a;scroll-behavior:smooth}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
 
-        /* Opening Card (retain photos) */
-        .opening-card{
-            position:fixed;inset:0;background:url('images/foto_1.jpg') center/cover no-repeat;display:flex;align-items:center;justify-content:center;z-index:9998;padding:20px;
-            transition:transform .9s cubic-bezier(.2,.9,.3,1),opacity .6s;
-        }
-        .opening-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg, rgba(30,64,175,0.55), rgba(38,90,204,0.45));}
-        .opening-card.opened{transform:translateY(-120%);opacity:0;pointer-events:none}
+/* OPENING */
+.opening-card{position:fixed;inset:0;background:url('images/foto_1.jpg') center/cover no-repeat;display:flex;justify-content:center;align-items:center;z-index:9998;transition:transform 1s ease,opacity .7s;padding:20px}
+.opening-card::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.5)}
+.opening-card.opened{transform:translateY(-100%);opacity:0;pointer-events:none}
+.opening-content{position:relative;z-index:1;text-align:center;background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);padding:30px;border-radius:16px;border:1px solid rgba(255,255,255,0.25)}
+.opening-content h1{font-family:'Playfair Display',serif;color:#fff;font-size:2.5rem;margin-bottom:10px}
+.opening-content p{color:#fff;margin-bottom:20px}
+.open-btn{background:white;color:var(--primary);padding:12px 36px;border:none;border-radius:999px;font-weight:600;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,0.3)}
+.countdown{display:flex;justify-content:center;gap:20px;flex-wrap:nowrap}
+.countdown-item{background:rgba(255,255,255,0.2);padding:15px 10px;border-radius:12px;min-width:70px;text-align:center}
+.countdown-item span{display:block;font-weight:700;color:white;font-size:1.5rem}
+.countdown-item p{color:white;font-size:0.9rem;margin-top:4px}
+@media(max-width:480px){.countdown{gap:10px;transform:scale(0.9)}.countdown-item{min-width:60px;padding:5px 7px}}
 
-        .opening-content{
-            position:relative;z-index:2;padding:36px 36px;border-radius:16px;background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--glass-border);text-align:center;width:min(680px,94%);
-            box-shadow:0 20px 60px rgba(2,6,23,0.45)
-        }
-        .opening-content h1{font-family:'Playfair Display',serif;color:white;font-size:clamp(2rem,5vw,3.6rem);margin-bottom:8px;text-shadow:0 6px 18px rgba(0,0,0,0.45)}
-        .opening-content p{color:rgba(255,255,255,0.95);margin-bottom:18px;font-weight:500}
-        .open-btn{background:white;color:var(--primary);padding:14px 34px;border-radius:999px;border:none;font-weight:700;cursor:pointer;font-size:1rem;box-shadow:0 12px 30px rgba(2,6,23,0.35)}
-        .open-btn i{margin-right:8px}
-        .open-btn:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(2,6,23,0.45)}
 
-        /* audio control */
-        .audio-control{position:fixed;right:18px;bottom:110px;width:56px;height:56px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:white;cursor:pointer;box-shadow:0 10px 30px rgba(30,64,175,0.25);z-index:1000}
-        .audio-control.hidden{display:none}
-        .audio-control:active{transform:scale(.98)}
+/* AUDIO */
+.audio-control{position:fixed;bottom:100px;right:20px;width:50px;height:50px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;color:white;z-index:1000;cursor:pointer;box-shadow:0 6px 20px rgba(37,99,235,0.3);display:none}
+.audio-control i{font-size:1.1rem}
 
-        /* bottom nav */
-        .bottom-nav{position:fixed;left:50%;transform:translateX(-50%) translateY(120px);bottom:18px;background:white;padding:10px;border-radius:999px;display:flex;gap:6px;align-items:center;z-index:999;box-shadow:0 20px 60px rgba(2,6,23,0.12);transition:transform .6s}
-        .bottom-nav.visible{transform:translateX(-50%) translateY(0)}
-        .nav-item{display:flex;flex-direction:column;align-items:center;padding:8px 12px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:.78rem}
-        .nav-item.active{background:rgba(37,99,235,0.08);color:var(--primary)}
+/* NAVBAR */
+.bottom-nav {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(150px);
+  background: white;
+  padding: 6px 10px;
+  border-radius: 50px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: transform .6s, box-shadow .3s ease;
+  z-index: 999;
+}
+.bottom-nav.visible {
+  transform: translateX(-50%) translateY(0);
+}
+.bottom-nav:hover {
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
+}
 
-        /* hero/opening section */
-        .hero{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:80px 20px;position:relative;overflow:hidden}
-        .hero-bg{position:absolute;inset:0;background:url('images/foto_1.jpg') center/cover;filter:contrast(.9) brightness(.6);}
-        .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg, rgba(38,90,204,0.45), rgba(30,64,175,0.45))}
-        .hero-content{z-index:2;text-align:center;color:white}
-        .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,4rem);margin-bottom:6px}
-        .hero p{font-weight:500;opacity:.95}
+/* ITEM NAV */
+.nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: .65rem;
+  padding: 8px 10px;
+  border-radius: 12px;
+  min-width: 58px;
+  transition: all 0.3s ease;
+}
+.nav-item i {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+  transition: transform 0.3s ease;
+}
+.nav-item:hover i {
+  transform: translateY(-3px);
+}
 
-        /* countdown */
-        .countdown{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
-        .countdown-item{min-width:70px;padding:12px;border-radius:12px;background:rgba(255,255,255,0.08);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.06);text-align:center}
-        .countdown-item span{display:block;font-weight:800;font-size:1.4rem}
-        .countdown-item p{font-size:.8rem;color:rgba(255,255,255,0.9);margin-top:4px}
+/* Garis bawah gradasi aktif */
+.nav-item::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 5px;
+  transition: transform 0.3s ease;
+}
 
-        /* sections */
-        section{padding:80px 20px}
-        section.alt{background:var(--card)}
-        .section-title{font-family:'Playfair Display',serif;color:var(--primary);font-size:clamp(1.6rem,4vw,2.4rem);text-align:center;margin-bottom:12px}
-        .section-title::after{content:"";display:block;width:80px;height:3px;background:var(--primary);margin:18px auto 28px;border-radius:6px}
+.nav-item.active {
+  color: var(--primary);
+  background: rgba(37, 99, 235, 0.08);
+}
+.nav-item.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
 
-        /* couple cards */
-        .couple-container{display:flex;gap:30px;justify-content:center;align-items:center;flex-wrap:wrap}
-        .couple-card{background:white;border-radius:14px;padding:26px;min-width:260px;max-width:360px;text-align:center;box-shadow:0 12px 40px rgba(37,99,235,0.06)}
-        .couple-img{width:170px;height:170px;border-radius:50%;overflow:hidden;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,var(--primary-light),var(--primary))}
-        .couple-name{font-family:'Playfair Display',serif;color:var(--primary);font-size:1.2rem;margin-bottom:6px}
-        .couple-parents{color:#0f172a;font-weight:500}
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .nav-item {
+    min-width: 54px;
+    font-size: .6rem;
+  }
+  .nav-item i {
+    font-size: 1.1rem;
+  }
+}
 
-        /* event cards (akad & resepsi combined) */
-        .events-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:1000px;margin:0 auto}
-        .event-card{background:white;padding:22px;border-radius:14px;box-shadow:0 10px 40px rgba(37,99,235,0.06);text-align:left;border:1px solid rgba(2,6,23,0.03)}
-        .event-icon{font-size:2.5rem;margin-bottom:8px}
-        .event-card h3{font-family:'Playfair Display',serif;color:var(--primary);margin-bottom:8px}
-        .event-details p{margin-bottom:8px;color:var(--muted)}
-        .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
-        .map-btn{background:var(--primary);color:white;margin-top:10px}
-        .calendar-btn{background:white;border:2px solid var(--primary);color:var(--primary);margin-left:8px}
 
-        /* gift section */
-        .gift-container{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-        .gift-card{background:white;padding:20px;border-radius:12px;display:flex;align-items:center;gap:16px;justify-content:space-between;box-shadow:0 10px 30px rgba(37,99,235,0.04)}
-        .bank-info{display:flex;gap:14px;align-items:center}
-        .bank-logo{width:64px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(135deg,var(--primary-light),var(--primary));color:white}
-        .bank-meta{min-width:0}
-        .bank-name{font-family:'Playfair Display',serif;color:var(--primary);font-weight:600}
-        .account-number{font-family:'Courier New',monospace;color:var(--primary);font-weight:700}
-        .copy-btn{background:var(--primary);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
+/* Tombol acara */
+.event-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
 
-        /* gallery */
-        .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:900px;margin:0 auto}
-        .gallery-item{height:300px;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(2,6,23,0.08)}
-        .gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+.bottom-nav {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(150px);
+  background: white;
+  padding: 6px 10px;
+  border-radius: 50px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: transform .6s, box-shadow .3s ease;
+  z-index: 999;
+}
+.bottom-nav.visible {
+  transform: translateX(-50%) translateY(0);
+}
+.bottom-nav:hover {
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
+}
 
-        /* closing */
-        .closing-section{text-align:center;background:var(--card);padding:80px 20px}
-        .closing-title{font-family:'Playfair Display',serif;color:var(--primary);font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:12px}
-        .closing-text{max-width:850px;margin:0 auto;color:#0f172a;line-height:1.8;font-weight:500}
+.nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: .65rem;
+  padding: 8px 10px;
+  border-radius: 12px;
+  min-width: 58px;
+  transition: all 0.3s ease;
+}
+.nav-item i {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+  transition: transform 0.3s ease;
+}
+.nav-item:hover i {
+  transform: translateY(-3px);
+}
 
-        footer{background:var(--primary);color:white;padding:46px 20px;text-align:center}
-        .footer-names{font-family:'Playfair Display',serif;font-size:1.4rem;margin-top:10px}
-        .footer-date{opacity:.95}
+/* Garis aktif gradasi */
+.nav-item::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 5px;
+  transition: transform 0.3s ease;
+}
+.nav-item.active {
+  color: var(--primary);
+  background: rgba(37, 99, 235, 0.08);
+}
+.nav-item.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
 
-        /* toast */
-        .toast{position:fixed;top:22px;left:50%;transform:translateX(-50%) translateY(-120px);background:var(--primary);color:white;padding:12px 18px;border-radius:10px;z-index:10000;transition:transform .35s,opacity .35s;box-shadow:0 12px 40px rgba(2,6,23,0.2)}
-        .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+/* Tombol Map & Kalender */
+.event-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
 
-        /* responsive */
-        @media (max-width:900px){.events-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,1fr)}}
-        @media (max-width:600px){
-            .countdown-item{min-width:58px}
-            .gallery-item{height:160px}
-            .gallery-grid{grid-template-columns:repeat(2,1fr)}
-            .couple-img{width:140px;height:140px}
-            .opening-content{padding:22px}
-        }
-    </style>
+.map-btn, .calendar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.map-btn {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+}
+
+.calendar-btn {
+  background: linear-gradient(135deg, #facc15, #fbbf24);
+  color: #1e3a8a;
+}
+
+.map-btn:hover, .calendar-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.map-btn i, .calendar-btn i {
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .nav-item {
+    min-width: 54px;
+    font-size: .6rem;
+  }
+  .nav-item i {
+    font-size: 1.1rem;
+  }
+}
+
+
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;text-align:center;color:white;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('images/foto_1.jpg') center/cover no-repeat}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,.7),rgba(30,64,175,.7))}
+.hero-content{z-index:1}
+.hero h1{font-family:'Playfair Display',serif;font-size:2.8rem;margin-bottom:10px}
+.hero p{font-size:1.1rem}
+.hero .countdown{margin-top:25px}
+.hero .countdown-item{background:rgba(255,255,255,0.15);min-width:70px}
+@media(max-width:480px){.hero .countdown{flex-wrap:wrap}.hero .countdown-item{flex:1 1 40%;margin:4px 2px}}
+
+/* SECTION BASE */
+section{padding:80px 20px}
+.section-title{font-family:'Playfair Display',serif;text-align:center;color:var(--primary);font-size:2rem;margin-bottom:10px}
+.section-title::after{content:"";display:block;width:80px;height:3px;margin:15px auto 35px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+
+/* MEMPELAI */
+.couple-container{display:flex;flex-wrap:wrap;justify-content:center;gap:25px}
+.couple-card{background:white;border-radius:14px;box-shadow:0 8px 25px rgba(0,0,0,0.05);padding:25px;text-align:center;max-width:320px}
+.couple-img{width:150px;height:150px;border-radius:50%;overflow:hidden;margin:0 auto 10px;box-shadow:0 8px 25px rgba(37,99,235,0.2)}
+.couple-img img{width:100%;height:100%;object-fit:cover}
+.couple-name{font-family:'Playfair Display',serif;color:var(--primary);font-size:1.2rem}
+.couple-parents{color:#0f172a;font-weight:500}
+
+/* GALLERY DALAM MEMPELAI */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:900px;margin:40px auto 0}
+.gallery-item img{width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.05)}
+
+/* EVENT */
+.events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.event-card{background:white;border-radius:14px;padding:25px;box-shadow:0 8px 25px rgba(0,0,0,0.05)}
+.event-icon{font-size:2rem;margin-bottom:8px}
+.event-card h3{font-family:'Playfair Display',serif;color:var(--primary)}
+.event-details p{color:var(--muted);margin-bottom:6px}
+.map-btn{padding:10px 16px;border:none;border-radius:10px;font-weight:600;cursor:pointer;background:var(--primary);color:white}
+.calendar-btn{background:white;border:2px solid var(--primary);color:var(--primary);margin-left:8px}
+
+
+/* HADIAH */
+.gift-section{background:var(--gray-bg)}
+.gift-container{max-width:700px;margin:0 auto;text-align:center}
+.gift-card{background:white;border-radius:14px;padding:22px;margin:14px 0;box-shadow:0 8px 25px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;text-align:left}
+.bank-info{display:flex;align-items:center;gap:14px}
+.bank-logo{width:60px;height:60px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+.account-number{font-family:'Courier New',monospace;color:var(--primary);font-weight:700}
+.copy-btn{background:var(--primary);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+.copy-btn:hover{background:var(--secondary)}
+
+/* CLOSING */
+.closing-section{position:relative;color:white;text-align:center;padding:120px 20px;background:url('images/foto_2.jpg') center/cover no-repeat}
+.closing-section::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(37,99,235,0.85),rgba(255,255,255,0.15) 70%)}
+.closing-content{position:relative;z-index:1;max-width:1000px;margin:0 auto}
+.closing-title{font-family:'Playfair Display',serif;font-size:2.2rem;margin-bottom:20px}
+.family-flex{display:flex;justify-content:space-around;flex-wrap:wrap;margin-top:30px}
+.family-info{width:45%;min-width:250px;background:rgba(255,255,255,0.1);padding:15px;border-radius:10px}
+.family-info p{margin:4px 0;color:#fff}
+@media(max-width:768px){.family-flex{flex-direction:column;align-items:center}.family-info{width:90%;margin-bottom:15px}}
+
+/* FOOTER */
+footer{background:var(--primary);color:white;text-align:center;padding:60px 20px 100px}
+.footer-names{font-family:'Playfair Display',serif;font-size:1.3rem}
+
+
+
+/* TOAST */
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-150px);background:var(--primary);color:white;padding:12px 20px;border-radius:10px;transition:transform .4s;z-index:10000}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
 </head>
+
 <body>
-    <!-- Background music (kept public) -->
-    <audio id="bgMusic" loop preload="auto">
-        <!-- link mp3 publik; tetap gunakan agar perangkat mobile tidak autoplay tanpa gesture -->
-        <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_4a265d32b4.mp3?filename=celtic-and-gamelan-ambient-11063.mp3" type="audio/mpeg">
-        Your browser does not support audio element.
-    </audio>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/03/01/audio_9d72e7cb27.mp3" type="audio/mpeg">
+</audio>
 
-    <!-- Loading -->
-    <div class="loading-screen" id="loadingScreen"><div class="loader" aria-hidden="true"></div></div>
-
-    <!-- Opening overlay (keep foto_1 as background) -->
-    <div class="opening-card" id="openingCard" role="dialog" aria-label="Opening undangan">
-        <div class="opening-content" aria-hidden="false">
-            <h1>Ajeng &amp; Septian</h1>
-            <p>WE INVITE YOU TO CELEBRATE OUR WEDDING</p>
-
-            <div class="countdown" aria-hidden="true">
-                <div class="countdown-item">
-                    <span id="openDays">00</span><p>Hari</p>
-                </div>
-                <div class="countdown-item">
-                    <span id="openHours">00</span><p>Jam</p>
-                </div>
-                <div class="countdown-item">
-                    <span id="openMinutes">00</span><p>Menit</p>
-                </div>
-                <div class="countdown-item">
-                    <span id="openSeconds">00</span><p>Detik</p>
-                </div>
-            </div>
-
-            <div style="margin-top:18px">
-                <button class="open-btn" id="openBtn" aria-label="Buka Undangan">
-                    <i class="fas fa-envelope-open"></i> Buka Undangan
-                </button>
-            </div>
-        </div>
+<!-- Opening -->
+<div class="opening-card" id="openingCard">
+  <div class="opening-content">
+    <h1>Ajeng & Septian</h1>
+    <p>WE INVITE YOU TO CELEBRATE OUR WEDDING</p>
+    <div class="countdown">
+      <div class="countdown-item"><span id="openDays">00</span><p>Hari</p></div>
+      <div class="countdown-item"><span id="openHours">00</span><p>Jam</p></div>
+      <div class="countdown-item"><span id="openMinutes">00</span><p>Menit</p></div>
+      <div class="countdown-item"><span id="openSeconds">00</span><p>Detik</p></div>
     </div>
+    <div style="margin-top:20px;color:#fff">
+        <p style="font-weight:600">Kepada Bapak/Ibu/Saudara/i,</p>
+        <p style="font-size:1rem">Keluarga besar Mbah Rubingan</p>
+      </div>
+    <br>
+    <button class="open-btn" id="openBtn"><i class="fas fa-envelope-open"></i> Buka Undangan</button>
+  </div>
+</div>
 
-    <!-- Audio control -->
-    <div class="audio-control hidden" id="audioControl" title="Play / Pause Musik" role="button" aria-pressed="false">
-        <i class="fas fa-play" id="audioIcon"></i>
+<div class="audio-control" id="audioControl"><i class="fas fa-play" id="audioIcon"></i></div>
+<div class="toast" id="toast"></div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <a href="#opening" class="nav-item active"><i class="fas fa-home"></i><span>Home</span></a>
+  <a href="#quotes" class="nav-item"><i class="fas fa-quote-right"></i><span>Quotes</span></a>
+  <a href="#greeting" class="nav-item"><i class="fas fa-user-friends"></i><span>Mempelai</span></a>
+  <a href="#event" class="nav-item"><i class="fas fa-calendar-day"></i><span>Acara</span></a>
+  <a href="#gift" class="nav-item"><i class="fas fa-gift"></i><span>Hadiah</span></a>
+</nav>
+
+<section class="hero" id="opening">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>Ajeng & Septian</h1>
+    <p>Merayakan Cinta Kami Bersama Anda</p>
+    <div class="countdown">
+      <div class="countdown-item"><span id="days">00</span><p>Hari</p></div>
+      <div class="countdown-item"><span id="hours">00</span><p>Jam</p></div>
+      <div class="countdown-item"><span id="minutes">00</span><p>Menit</p></div>
+      <div class="countdown-item"><span id="seconds">00</span><p>Detik</p></div>
     </div>
-
-    <!-- Toast -->
-    <div class="toast" id="toast" role="status" aria-live="polite" style="opacity:0">Teks</div>
-
-    <!-- Bottom nav -->
-    <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi">
-        <a href="#opening" class="nav-item active" data-section="opening"><i class="fas fa-home"></i><span>Home</span></a>
-        <a href="#quotes" class="nav-item" data-section="quotes"><i class="fas fa-quote-right"></i><span>Quotes</span></a>
-        <a href="#greeting" class="nav-item" data-section="greeting"><i class="fas fa-user-friends"></i><span>Mempelai</span></a>
-        <a href="#event" class="nav-item" data-section="event"><i class="fas fa-calendar-day"></i><span>Acara</span></a>
-        <a href="#gift" class="nav-item" data-section="gift"><i class="fas fa-gift"></i><span>Hadiah</span></a>
-        <a href="#gallery" class="nav-item" data-section="gallery"><i class="fas fa-images"></i><span>Galeri</span></a>
-    </nav>
-
-    <!-- Hero / Opening Section (visible after opening overlay removed) -->
-    <section class="hero" id="opening">
-        <div class="hero-bg" aria-hidden="true"></div>
-        <div class="hero-content container">
-            <h1>Ajeng &amp; Septian</h1>
-            <p>Merayakan Cinta Kami Bersama Anda</p>
-            <div class="countdown" aria-hidden="true">
-                <div class="countdown-item">
-                    <span id="days">00</span><p>Hari</p>
-                </div>
-                <div class="countdown-item">
-                    <span id="hours">00</span><p>Jam</p>
-                </div>
-                <div class="countdown-item">
-                    <span id="minutes">00</span><p>Menit</p>
-                </div>
-                <div class="countdown-item">
-                    <span id="seconds">00</span><p>Detik</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Quotes -->
-    <section class="quotes-section" id="quotes">
-        <div class="container">
-            <h2 class="section-title">Quotes Mempelai</h2>
-            <div style="max-width:880px;margin:0 auto;background:white;padding:28px;border-radius:12px;box-shadow:0 10px 40px rgba(2,6,23,0.04)">
-                <p style="font-style:italic;color:var(--muted);line-height:1.8;font-size:1.05rem">
-                    "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri,
-                    agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
-                </p>
-                <p style="text-align:right;margin-top:12px;font-weight:700;color:var(--primary)">- QS. Ar-Rum: 21</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Greeting / Mempelai -->
-    <section class="greeting-section alt" id="greeting">
-        <div class="container">
-            <h2 class="section-title">Assalamu'alaikum Wr. Wb.</h2>
-            <p style="text-align:center;color:var(--muted);max-width:880px;margin:0 auto 28px">
-                Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami.
-            </p>
-
-            <div class="couple-container">
-                <div class="couple-card" aria-label="Mempelai wanita">
-                    <div class="couple-img" role="img" aria-label="Foto Ajeng">
-                        <img src="images/foto_2.jpg" alt="Foto Ajeng" style="width:100%;height:100%;object-fit:cover"/>
-                    </div>
-                    <div class="couple-name">Sekar Ajeng Resti Octaviana, S.Pd</div>
-                    <div class="couple-desc">Putri dari</div>
-                    <div class="couple-parents">Bapak Eko Warsito &amp; Ibu Sutriasih</div>
-                </div>
-
-                <div class="couple-card" aria-label="Mempelai pria">
-                    <div class="couple-img" role="img" aria-label="Foto Septian">
-                        <img src="images/foto_3.jpeg" alt="Foto Septian" style="width:100%;height:100%;object-fit:cover"/>
-                    </div>
-                    <div class="couple-name">Septian Saputra, S.Pd</div>
-                    <div class="couple-desc">Putra dari</div>
-                    <div class="couple-parents">Alm. Bapak Basuki Tri Utomo &amp; Ibu Taisah</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    
-
-    <!-- Acara Pernikahan (Akad + Resepsi digabung) -->
-    <section class="event-section" id="event">
-        <div class="container">
-            <h2 class="section-title">Acara Pernikahan</h2>
-            <div class="events-grid">
-                <div class="event-card" aria-labelledby="akadTitle">
-                    <div class="event-icon">🕌</div>
-                    <h3 id="akadTitle">Akad Nikah</h3>
-                    <div class="event-details">
-                        <p><i class="far fa-calendar"></i> Minggu, 2 November 2025</p>
-                        <p><i class="far fa-clock"></i> 09:00 WIB</p>
-                        <p><i class="fas fa-map-marker-alt"></i> RPTA Nirmala</p>
-                        <p class="event-address" style="font-weight:600">Jalan Bingkesmas No. 7<br>RT. 008 RW. 004, Komplek Depkes, Sunter Jaya, Jakarta Utara</p>
-                    </div>
-                    <div style="display:flex;gap:8px;margin-top:10px">
-                        <button class="btn map-btn" onclick="openMap()" aria-label="Lihat lokasi akad"><i class="fas fa-map"></i> Lihat Lokasi</button>
-                        <button class="btn calendar-btn" onclick="addToCalendar('akad')" aria-label="Simpan akad ke kalender"><i class="far fa-calendar-plus"></i> Simpan</button>
-                    </div>
-                </div>
-
-                <div class="event-card" aria-labelledby="resepsiTitle">
-                    <div class="event-icon">🎉</div>
-                    <h3 id="resepsiTitle">Resepsi Pernikahan</h3>
-                    <div class="event-details">
-                        <p><i class="far fa-calendar"></i> Minggu, 2 November 2025</p>
-                        <p><i class="far fa-clock"></i> 11:00 - 17:00 WIB</p>
-                        <p><i class="fas fa-map-marker-alt"></i> RPTA Nirmala</p>
-                        <p class="event-address" style="font-weight:600">Jalan Bingkesmas No. 7<br>RT. 008 RW. 004, Komplek Depkes, Sunter Jaya, Jakarta Utara</p>
-                    </div>
-                    <div style="display:flex;gap:8px;margin-top:10px">
-                        <button class="btn map-btn" onclick="openMap()" aria-label="Lihat lokasi resepsi"><i class="fas fa-map"></i> Lihat Lokasi</button>
-                        <button class="btn calendar-btn" onclick="addToCalendar('resepsi')" aria-label="Simpan resepsi ke kalender"><i class="far fa-calendar-plus"></i> Simpan</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Peta Lokasi -->
-<section class="maps-section alt" id="maps">
-    <div class="container">
-        <h2 class="section-title">Peta Lokasi</h2>
-        <div style="max-width:900px;margin:0 auto;background:white;padding:18px;border-radius:12px;display:flex;flex-direction:column;gap:18px;box-shadow:0 10px 40px rgba(2,6,23,0.04)">
-            <div style="text-align:center">
-                <h4 style="margin-bottom:8px"><i class="fas fa-map-marker-alt"></i> RPTA Nirmala</h4>
-                <p style="color:var(--muted);line-height:1.6">
-                    Jalan Bingkesmas No. 7, RT. 008 RW. 004, Komplek Depkes, Sunter Jaya, Jakarta Utara
-                </p>
-            </div>
-            <div style="width:100%;height:400px;border-radius:8px;overflow:hidden">
-                <!-- Embed Google Maps langsung -->
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.812810944803!2d106.87067477498235!3d-6.155229193838774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f52705f5cfc7%3A0x8e0f8d6679f0f9b5!2sRPTA%20Nirmala!5e0!3m2!1sid!2sid!4v1730248294976!5m2!1sid!2sid"
-                    width="100%"
-                    height="100%"
-                    style="border:0"
-                    allowfullscreen=""
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-            </div>
-            <div style="text-align:center">
-                <button class="btn map-btn" onclick="openMap()">
-                    <i class="fas fa-directions"></i> Buka di Google Maps
-                </button>
-            </div>
-        </div>
-    </div>
+  </div>
 </section>
 
+<section id="quotes">
+  <div class="container">
+    <h2 class="section-title">Quotes Mempelai</h2>
+    <p style="max-width:800px;margin:0 auto;color:var(--muted);font-style:italic;line-height:1.9;text-align:center">
+      "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."<br><br><b>QS. Ar-Rum : 21</b>
+    </p>
+  </div>
+</section>
 
-    <!-- Gift / Kirim Hadiah -->
-    <section class="gift-section" id="gift">
-        <div class="container">
-            <h2 class="section-title">Kirim Hadiah</h2>
-            <p style="text-align:center;color:var(--muted);max-width:880px;margin:0 auto 18px">
-                Doa Restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara cashless dan kami akan senang hati menerimanya dan tentu semakin melengkapi kebahagiaan kami.
-            </p>
+<section id="greeting">
+  <div class="container">
+    <h2 class="section-title">Assalamu'alaikum Wr. Wb.</h2>
+    <p style="text-align:center;color:var(--muted);margin-bottom:35px">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+    <div class="couple-container">
+      <div class="couple-card">
+        <div class="couple-img"><img src="images/foto_2.jpg" alt="Ajeng"></div>
+        <h3 class="couple-name">Sekar Ajeng Resti Octaviana, S.Pd</h3>
+        <p class="couple-parents">Putri dari Bapak Eko Warsito & Ibu Sutriasih</p>
+      </div>
+      <div class="couple-card">
+        <div class="couple-img"><img src="images/foto_3.jpeg" alt="Septian"></div>
+        <h3 class="couple-name">Septian Saputra, S.Pd</h3>
+        <p class="couple-parents">Putra dari (Alm) Bapak Basuki Tri Utomo & Ibu Taisah</p>
+      </div>
+    </div>
 
-            <div class="gift-container">
-                <!-- BRI -->
-                <div class="gift-card" role="group" aria-label="Rekening BRI Sekar">
-                    <div class="bank-info">
-                        <div class="bank-logo" aria-hidden="true">BRI</div>
-                        <div class="bank-meta">
-                            <div class="bank-name">Bank BRI</div>
-                            <div style="margin-top:6px"><div style="font-size:.95rem;color:var(--muted)">a.n Sekar Ajeng Resti Octaviana</div>
-                                <div class="account-number" id="accBRI">044101030768509</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="display:flex;gap:8px;align-items:center">
-                        <button class="copy-btn" onclick="copyToClipboard('044101030768509','BRI')"><i class="fas fa-copy"></i> Salin</button>
-                    </div>
-                </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="images/foto_2.jpg" alt=""></div>
+      <div class="gallery-item"><img src="images/foto_3.jpeg" alt=""></div>
+      <div class="gallery-item"><img src="images/foto_1.jpg" alt=""></div>
+      <div class="gallery-item"><img src="images/foto_2.jpg" alt=""></div>
+    </div>
+  </div>
+</section>
 
-                <!-- Mandiri -->
-                <div class="gift-card" role="group" aria-label="Rekening Mandiri Septian">
-                    <div class="bank-info">
-                        <div class="bank-logo" aria-hidden="true">M</div>
-                        <div class="bank-meta">
-                            <div class="bank-name">Bank Mandiri</div>
-                            <div style="margin-top:6px"><div style="font-size:.95rem;color:var(--muted)">a.n Septian Saputra</div>
-                                <div class="account-number" id="accMandiri">1730015847271</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="display:flex;gap:8px;align-items:center">
-                        <button class="copy-btn" onclick="copyToClipboard('1730015847271','Mandiri')"><i class="fas fa-copy"></i> Salin</button>
-                    </div>
-                </div>
-            </div>
+<section id="event">
+    <div class="container">
+      <h2 class="section-title">Acara Pernikahan</h2>
+  
+      <div class="events-grid">
+        <!-- Akad -->
+        <div class="event-card">
+          <div class="event-icon">🕌</div>
+          <h3>Akad Nikah</h3>
+          <div class="event-details">
+            <p><i class="far fa-calendar"></i> Minggu, 2 November 2025</p>
+            <p><i class="far fa-clock"></i> 09:00 WIB</p>
+            <p><i class="fas fa-map-marker-alt"></i> RPTA Nirmala</p>
+            <p>Jl. Bingkesmas No.7 RT.008 RW.004, Komplek Depkes, Sunter Jaya, Jakarta Utara</p>
+          </div>
+          <div class="event-buttons">
+            <button class="map-btn" onclick="window.open('https://www.google.com/maps?q=RPTA+Nirmala+Sunter+Jaya+Jakarta+Utara')">
+              <i class="fas fa-map"></i> Lihat Lokasi
+            </button>
+            <button class="calendar-btn" onclick="addToCalendar('akad')" aria-label="Simpan akad ke kalender">
+              <i class="far fa-calendar-plus"></i> Simpan
+            </button>
+          </div>
         </div>
-    </section>
-
-    <!-- Gallery -->
-    <section class="gallery-section" id="gallery">
-        <div class="container">
-            <h2 class="section-title">Galeri Foto</h2>
-            <div class="gallery-grid">
-                <div class="gallery-item"><img src="images/foto_1.jpg" alt="Foto 1"></div>
-                <div class="gallery-item"><img src="images/foto_2.jpg" alt="Foto 2"></div>
-                <div class="gallery-item"><img src="images/foto_3.jpeg" alt="Foto 3"></div>
-                <div class="gallery-item"><img src="images/foto_2.jpg" alt="Foto 4"></div>
-            </div>
+  
+        <!-- Resepsi -->
+        <div class="event-card">
+          <div class="event-icon">🎉</div>
+          <h3>Resepsi Pernikahan</h3>
+          <div class="event-details">
+            <p><i class="far fa-calendar"></i> Minggu, 2 November 2025</p>
+            <p><i class="far fa-clock"></i> 11:00 - 17:00 WIB</p>
+            <p><i class="fas fa-map-marker-alt"></i> RPTA Nirmala</p>
+            <p>Jl. Bingkesmas No.7 RT.008 RW.004, Komplek Depkes, Sunter Jaya, Jakarta Utara</p>
+          </div>
+          <div class="event-buttons">
+            <button class="map-btn" onclick="window.open('https://www.google.com/maps?q=RPTA+Nirmala+Sunter+Jaya+Jakarta+Utara')">
+              <i class="fas fa-map"></i> Lihat Lokasi
+            </button>
+            <button class="btn calendar-btn" onclick="addToCalendar('resepsi')" aria-label="Simpan resepsi ke kalender">
+              <i class="far fa-calendar-plus"></i> Simpan
+            </button>
+          </div>
         </div>
-    </section>
+      </div>
+  
+      <!-- Alamat lokasi gabungan -->
+      <div style="margin-top:40px;text-align:center">
+        <h3 style="color:var(--primary);font-family:'Playfair Display',serif;">Lokasi Acara</h3>
+        <p style="color:var(--muted);margin:10px 0 20px;">
+          RPTA Nirmala, Jl. Bingkesmas No.7 RT.008 RW.004, Komplek Depkes,<br>
+          Sunter Jaya, Jakarta Utara
+        </p>
+        <iframe 
+          src="https://www.google.com/maps?q=RPTA+Nirmala+Sunter+Jaya+Jakarta+Utara&output=embed" 
+          width="100%" 
+          height="320" 
+          style="border:0;border-radius:14px;box-shadow:0 6px 15px rgba(0,0,0,0.1)" 
+          allowfullscreen 
+          loading="lazy">
+        </iframe>
+          <button class="map-btn" onclick="window.open('https://www.google.com/maps?q=RPTA+Nirmala+Sunter+Jaya+Jakarta+Utara')">
+              <i class="fas fa-map"></i> Lihat Lokasi
+            </button>
+      </div>
+  
+    </div>
+  </section>
+  
 
-    <!-- Closing / Terima Kasih -->
-    <section class="closing-section" id="closing">
-        <div class="container">
-            <h2 class="closing-title">Terima Kasih</h2>
-            <p class="closing-text">
-                Atas kehadiran dan doa restunya kami ucapkan <strong>terima kasih</strong>
-                <br><br>
-                kami yang berbahagia,<br><strong>Ajeng &amp; Septian</strong>
-            </p>
+<section class="gift-section" id="gift">
+  <div class="container gift-container">
+    <h2 class="section-title">Kirim Hadiah</h2>
+    <p>Doa Restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara cashless dan kami akan senang hati menerimanya dan tentu semakin melengkapi kebahagiaan kami.</p>
+
+    <div class="gift-card">
+      <div class="bank-info">
+        <div class="bank-logo">BRI</div>
+        <div>
+          <div class="account-number" id="bri">044101030768509</div>
+          <p>a.n Sekar Ajeng Resti Octaviana</p>
         </div>
-    </section>
+      </div>
+      <button class="copy-btn" onclick="copyText('bri')"><i class="fas fa-copy"></i> Salin</button>
+    </div>
 
-    <footer>
-        <div class="container">
-            <p>Terima kasih atas doa dan kehadiran Anda</p>
-            <div style="font-size:2.4rem;margin:12px 0">❤</div>
-            <div class="footer-names">Ajeng &amp; Septian</div>
-            <div class="footer-date">2 November 2025</div>
+    <div class="gift-card">
+      <div class="bank-info">
+        <div class="bank-logo">Mandiri</div>
+        <div>
+          <div class="account-number" id="mandiri">1730015847271</div>
+          <p>a.n Septian Saputra</p>
         </div>
-    </footer>
+      </div>
+      <button class="copy-btn" onclick="copyText('mandiri')"><i class="fas fa-copy"></i> Salin</button>
+    </div>
+  </div>
+</section>
 
-    <script>
-        // Variables
-        const openBtn = document.getElementById('openBtn');
-        const openingCard = document.getElementById('openingCard');
-        const bottomNav = document.getElementById('bottomNav');
-        const audioControl = document.getElementById('audioControl');
-        const audioIcon = document.getElementById('audioIcon');
-        const bgMusic = document.getElementById('bgMusic');
-        const toast = document.getElementById('toast');
+<section class="closing-section" id="closing">
+  <div class="closing-content">
+    <h2 class="closing-title">Terima Kasih</h2>
+    <p>Atas kehadiran dan doa restunya kami ucapkan terima kasih yang sebesar-besarnya.</p>
+    <div class="family-flex">
+      <div class="family-info">
+        <h4>Keluarga Mempelai Wanita</h4>
+        <p>Bapak Eko Warsito</p>
+        <p>Ibu Sutriasih</p>
+      </div>
+      <div class="family-info">
+        <h4>Keluarga Mempelai Pria</h4>
+        <p>(Alm) Bapak Basuki Tri Utomo</p>
+        <p>Ibu Taisah</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Wedding date (consistent)
-        const weddingDateISO = '2025-11-02T09:00:00'; // akad start for countdown reference
-        const weddingTimestamp = new Date(weddingDateISO).getTime();
+<footer>
+  <p>Dengan penuh rasa syukur dan bahagia</p>
+  <p class="footer-names">Ajeng & Septian</p>
+  <p>© 2025 - The Wedding of Ajeng & Septian</p>
+</footer>
 
-        // Loading screen hide
-        window.addEventListener('load', ()=> {
-            setTimeout(()=> document.getElementById('loadingScreen').style.display = 'none', 900);
-            // start open overlay countdown (opening)
-            startOpeningCountdown();
-        });
+<script>
 
-        // Opening button click: show main page and start audio
-        openBtn.addEventListener('click', ()=> {
-            // animate overlay away
-            openingCard.classList.add('opened');
-            // show nav
-            bottomNav.classList.add('visible');
-            // show audio control
-            audioControl.classList.remove('hidden');
+// ==== SMOOTH SCROLL DAN ANIMASI AKTIF NAVBAR ====
+const navLinks = document.querySelectorAll('.bottom-nav .nav-item');
 
-            // play audio (user gesture allows playback)
-            try {
-                bgMusic.currentTime = 0;
-                const playPromise = bgMusic.play();
-                if (playPromise !== undefined) {
-                    playPromise.then(()=> {
-                        audioIcon.className = 'fas fa-pause';
-                        audioControl.setAttribute('aria-pressed','true');
-                        showToast('Musik dimainkan');
-                    }).catch(err => {
-                        // autoplay blocked on some browsers, still show control
-                        audioIcon.className = 'fas fa-play';
-                        audioControl.setAttribute('aria-pressed','false');
-                        showToast('Klik tombol musik untuk memutar');
-                    });
-                }
-            } catch (e) {
-                console.warn('Audio play error', e);
-            }
-            // start main countdown
-            startMainCountdown();
-        });
+// Saat item navbar diklik → scroll ke section target
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const targetId = link.getAttribute('href');
+    const targetSection = document.querySelector(targetId);
 
-        // Audio control toggle
-        let isPlaying = false;
-        audioControl.addEventListener('click', ()=> {
-            if (!bgMusic) return;
-            if (bgMusic.paused) {
-                bgMusic.play().then(()=> {
-                    audioIcon.className = 'fas fa-pause';
-                    audioControl.setAttribute('aria-pressed','true');
-                    showToast('Musik dimainkan');
-                }).catch(()=> {
-                    showToast('Tidak dapat memutar musik pada perangkat ini');
-                });
-            } else {
-                bgMusic.pause();
-                audioIcon.className = 'fas fa-play';
-                audioControl.setAttribute('aria-pressed','false');
-                showToast('Musik dijeda');
-            }
-        });
+    if (targetSection) {
+      // Scroll halus ke section
+      window.scrollTo({
+        top: targetSection.offsetTop - 70, // beri jarak agar tidak ketutup navbar
+        behavior: 'smooth'
+      });
+    }
 
-        // Countdown functions
-        function startOpeningCountdown(){
-            // counts to weddingTimestamp (use same date)
-            updateOpeningCountdown();
-            setInterval(updateOpeningCountdown, 1000);
-        }
-        function updateOpeningCountdown(){
-            const now = Date.now();
-            let dist = weddingTimestamp - now;
-            if (dist < 0) dist = 0;
-            const days = Math.floor(dist / (1000*60*60*24));
-            const hours = Math.floor((dist % (1000*60*60*24)) / (1000*60*60));
-            const minutes = Math.floor((dist % (1000*60*60)) / (1000*60));
-            const seconds = Math.floor((dist % (1000*60)) / 1000);
+    // Update status aktif
+    navLinks.forEach(nav => nav.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
 
-            document.getElementById('openDays').innerText = String(days).padStart(2,'0');
-            document.getElementById('openHours').innerText = String(hours).padStart(2,'0');
-            document.getElementById('openMinutes').innerText = String(minutes).padStart(2,'0');
-            document.getElementById('openSeconds').innerText = String(seconds).padStart(2,'0');
-        }
+// ==== UPDATE OTOMATIS SAAT DI SCROLL ====
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('section').forEach(section => {
+    const sectionTop = section.offsetTop - 120;
+    if (scrollY >= sectionTop) current = '#' + section.id;
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === current);
+  });
+});
 
-        function startMainCountdown(){
-            updateMainCountdown();
-            setInterval(updateMainCountdown, 1000);
-        }
-        function updateMainCountdown(){
-            const now = Date.now();
-            let dist = weddingTimestamp - now;
-            if (dist < 0) dist = 0;
-            const days = Math.floor(dist / (1000*60*60*24));
-            const hours = Math.floor((dist % (1000*60*60*24)) / (1000*60*60));
-            const minutes = Math.floor((dist % (1000*60*60)) / (1000*60));
-            const seconds = Math.floor((dist % (1000*60)) / 1000);
+function addToCalendar(type) {
+  // Template Google Calendar
+  const base = "https://calendar.google.com/calendar/render?action=TEMPLATE";
+  const text = type === "akad"
+    ? "Akad Nikah Ajeng & Septian"
+    : "Resepsi Pernikahan Ajeng & Septian";
 
-            document.getElementById('days').innerText = String(days).padStart(2,'0');
-            document.getElementById('hours').innerText = String(hours).padStart(2,'0');
-            document.getElementById('minutes').innerText = String(minutes).padStart(2,'0');
-            document.getElementById('seconds').innerText = String(seconds).padStart(2,'0');
-        }
+  const details = "Lokasi: RPTA Nirmala, Jl. Bingkesmas No.7 RT.008 RW.004, Komplek Depkes, Sunter Jaya, Jakarta Utara";
+  const location = "RPTA Nirmala, Sunter Jaya, Jakarta Utara";
 
-        // Copy to clipboard for account numbers
-        function copyToClipboard(text, bankName='') {
-            if (!navigator.clipboard) {
-                // fallback
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                document.body.appendChild(ta);
-                ta.select();
-                try {
-                    document.execCommand('copy');
-                    showToast('Nomor rekening disalin: ' + bankName);
-                } catch (e) {
-                    showToast('Gagal menyalin');
-                }
-                ta.remove();
-                return;
-            }
-            navigator.clipboard.writeText(text).then(()=> {
-                showToast('Nomor rekening disalin: ' + bankName);
-            }).catch(()=> showToast('Gagal menyalin'));
-        }
+  // Format waktu (YYYYMMDDTHHMMSS)
+  const date = type === "akad"
+    ? "20251102T090000/20251102T100000"
+    : "20251102T110000/20251102T170000";
 
-        // Map & Calendar helpers
-        function openMap(){
-            const url = 'https://maps.google.com/?q=Jalan+Bingkesmas+No.7+RT.008+RW.004';
-            window.open(url, '_blank');
-        }
+  // Gabungkan parameter ke URL Google Calendar
+  const calendarUrl =
+    `${base}&text=${encodeURIComponent(text)}&dates=${date}` +
+    `&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}&sf=true&output=xml`;
 
-        function addToCalendar(type){
-            let title = 'Acara Pernikahan Ajeng & Septian';
-            let start, end;
-            if (type === 'akad') {
-                start = '20251102T090000';
-                end = '20251102T100000';
-                title = 'Akad Nikah - Ajeng & Septian';
-            } else {
-                start = '20251102T110000';
-                end = '20251102T170000';
-                title = 'Resepsi Pernikahan - Ajeng & Septian';
-            }
-            const location = encodeURIComponent('RPTA Nirmala, Jalan Bingkesmas No.7, Sunter Jaya, Jakarta Utara');
-            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&location=${location}`;
-            window.open(url,'_blank');
-        }
+  // Arahkan langsung ke Google Calendar
+  window.open(calendarUrl, "_blank");
+}
 
-        // Toast helper
-        let toastTimer = null;
-        function showToast(message, ms=2600) {
-            if (!toast) return;
-            toast.textContent = message;
-            toast.classList.add('show');
-            toast.style.opacity = '1';
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(()=> {
-                toast.classList.remove('show');
-                toast.style.opacity = '0';
-            }, ms);
-        }
 
-        // Navigation link handling (smooth scroll + active)
-        const navItems = document.querySelectorAll('.nav-item');
-        navItems.forEach(item => {
-            item.addEventListener('click', e => {
-                e.preventDefault();
-                document.querySelector(item.getAttribute('href')).scrollIntoView({behavior:'smooth',block:'start'});
-                navItems.forEach(i => i.classList.remove('active'));
-                item.classList.add('active');
-            });
-        });
+const weddingDate = new Date("November 2, 2025 09:00:00").getTime();
+const countEls={days:days,hours:hours,minutes:minutes,seconds:seconds},openEls={days:openDays,hours:openHours,minutes:openMinutes,seconds:openSeconds};
+setInterval(()=>{const n=new Date().getTime(),d=weddingDate-n;if(d<0)return;
+const day=Math.floor(d/(1000*60*60*24)),hour=Math.floor((d%(1000*60*60*24))/(1000*60*60)),min=Math.floor((d%(1000*60*60))/(1000*60)),sec=Math.floor((d%(1000*60))/1000);
+for(const k in countEls)countEls[k].textContent={days:day,hours:hour,minutes:min,seconds:sec}[k];
+for(const k in openEls)openEls[k].textContent={days:day,hours:hour,minutes:min,seconds:sec}[k]},1000);
 
-        // Update nav active on scroll
-        const sections = document.querySelectorAll('section');
-        window.addEventListener('scroll', ()=> {
-            let current = '';
-            sections.forEach(sec => {
-                const top = sec.offsetTop - 220;
-                if (pageYOffset >= top) current = sec.getAttribute('id');
-            });
-            navItems.forEach(it => {
-                it.classList.remove('active');
-                if (it.dataset.section === current) it.classList.add('active');
-            });
-        });
+const openBtn=document.getElementById("openBtn"),openingCard=document.getElementById("openingCard"),audio=document.getElementById("bgMusic"),
+audioControl=document.getElementById("audioControl"),audioIcon=document.getElementById("audioIcon");
+openBtn.addEventListener("click",()=>{openingCard.classList.add("opened");audio.play().catch(()=>{});audioControl.style.display="flex";
+setTimeout(()=>document.getElementById("bottomNav").classList.add("visible"),800)});
+audioControl.addEventListener("click",()=>{if(audio.paused){audio.play();audioIcon.classList.replace("fa-play","fa-pause")}else{audio.pause();audioIcon.classList.replace("fa-pause","fa-play")}});
 
-        // Accessibility: close overlay with Esc (optional)
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (!openingCard.classList.contains('opened')) {
-                    // simulate open if user pressed escape and overlay still visible
-                    openBtn.click();
-                }
-            }
-        });
-
-        // Prevent autoplay issues: ensure audio paused if user navigates away
-        document.addEventListener('visibilitychange', ()=> {
-            if (document.hidden) {
-                if (!bgMusic.paused) bgMusic.pause();
-                audioIcon.className = 'fas fa-play';
-            }
-        });
-    </script>
+function copyText(id){const el=document.getElementById(id);navigator.clipboard.writeText(el.textContent);
+const toast=document.getElementById("toast");toast.textContent="Nomor rekening berhasil disalin!";toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2000);}
+</script>
 </body>
 </html>
